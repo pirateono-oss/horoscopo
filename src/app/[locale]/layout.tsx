@@ -10,13 +10,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
   const dict = getDictionary(locale as Locale);
-  const seoDescs: Record<string, { title: string; desc: string }> = {
-    en: { title: dict.siteTitle, desc: 'Free online tools: IP address lookup, password generator, word counter, QR code generator. Simple and free tools for everyday use.' },
-    es: { title: dict.siteTitle, desc: 'Herramientas online gratuitas: consulta de IP, generador de contraseñas, contador de palabras, generador de QR. Herramientas simples y gratis.' },
-    pt: { title: dict.siteTitle, desc: 'Ferramentas online gratuitas: consulta de IP, gerador de senhas, contador de palavras, gerador de QR. Ferramentas simples e grátis.' },
+  const seoDescs: Record<string, { title: string; desc: string; keywords: string }> = {
+    en: { title: dict.siteTitle, desc: 'Daily horoscope readings for all 12 zodiac signs. Get your daily, weekly and monthly horoscope for love, money, health and luck. Free astrology readings.', keywords: 'daily horoscope, zodiac signs, astrology, horoscope today, love horoscope' },
+    es: { title: dict.siteTitle, desc: 'Horóscopo diario para los 12 signos zodiacales. Obtén tu horóscopo diario, semanal y mensual para amor, dinero, salud y suerte. Lecturas de astrología gratis.', keywords: 'horóscopo diario, signos zodiacales, astrología, horóscopo hoy, horóscopo de amor' },
+    pt: { title: dict.siteTitle, desc: 'Horóscopo diário para os 12 signos do zodíaco. Obtenha seu horóscopo diário, semanal e mensal para amor, dinheiro, saúde e sorte. Leituras de astrologia grátis.', keywords: 'horóscopo diário, signos do zodíaco, astrologia, horóscopo hoje, horóscopo do amor' },
   };
   const seo = seoDescs[locale] || seoDescs.en;
-  return { title: seo.title, description: seo.desc, openGraph: { title: seo.title, description: seo.desc } };
+  return { title: seo.title, description: seo.desc, keywords: seo.keywords, openGraph: { title: seo.title, description: seo.desc } };
 }
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {

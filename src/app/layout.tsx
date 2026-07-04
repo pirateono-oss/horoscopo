@@ -3,8 +3,8 @@ import Script from 'next/script';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Free Tools',
-  description: 'Free online tools - IP lookup, password generator, word counter, QR code generator',
+  title: 'Horóscopo Diario',
+  description: 'Descubre lo que los astros tienen preparado para ti — horóscopo diario, semanal y mensual gratis.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -12,6 +12,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es">
       <head>
         <meta name="google-site-verification" content="N3g3DnG2PKK-vVpA_1Bxd8PkcJILzL2kaqvQq7_yiMU" />
+        <meta property="og:image" content="https://horoscopo.vercel.app/og-default.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="https://horoscopo.vercel.app/og-default.png" />
         <Script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9162356987197971"
