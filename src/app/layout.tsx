@@ -5,6 +5,17 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Horóscopo Diario',
   description: 'Descubre lo que los astros tienen preparado para ti — horóscopo diario, semanal y mensual gratis.',
+  manifest: '/manifest.webmanifest',
+  icons: {
+    icon: [{ url: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { url: '/icon-512.png', sizes: '512x512', type: 'image/png' }],
+    apple: [{ url: '/icon-192.png', sizes: '192x192' }],
+  },
+  openGraph: {
+    title: 'Horóscopo Diario',
+    description: 'Descubre lo que los astros tienen preparado para ti — horóscopo diario, semanal y mensual gratis.',
+    images: [{ url: '/icon-512.png', width: 512, height: 512 }],
+    type: 'website',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
